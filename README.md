@@ -1,77 +1,92 @@
-# 🛒 E-Commerce Sales & Customer Cohort Analysis
+# 🛒 E-Commerce Sales & Customer Cohort Retention Analysis
 
-**Analyzing retail sales, customer purchasing behavior, retention patterns, and customer value using Python, SQL, Excel, and Power BI.**
+**An end-to-end data analytics project exploring e-commerce sales performance, customer purchasing behavior, cohort retention, and customer segmentation using Python, SQL, Excel, and Power BI.**
 
 ## 📌 Project Overview
 
-This project focuses on analyzing e-commerce transaction data to understand business performance and customer behavior.
+This project analyzes e-commerce retail transaction data to understand revenue trends, customer behavior, and customer retention patterns.
 
-It combines Python-based data processing, SQL queries, Excel data, and Power BI dashboards to explore sales trends, customer activity, cohort retention, and RFM customer segmentation.
+The project combines Python for data cleaning and processing, SQL for business analysis, Excel for data inspection, and Power BI for interactive data visualization.
 
-The objective is to transform transactional data into meaningful insights that can help businesses make informed, data-driven decisions.
+The goal is to transform raw transaction data into meaningful insights that support data-driven business decisions.
 
 ## 🎯 Project Objectives
 
-- Analyze overall sales and revenue performance.
-- Identify monthly revenue trends and country-level revenue patterns.
+- Analyze sales and revenue performance.
+- Identify monthly revenue trends and country-wise sales patterns.
 - Understand customer purchasing behavior.
-- Analyze customer cohorts and monthly retention.
+- Analyze customer cohorts and retention over time.
 - Perform RFM (Recency, Frequency, Monetary) customer analysis.
-- Build interactive Power BI dashboards for business reporting.
-- Organize the analysis workflow using Python and SQL.
+- Build interactive Power BI dashboards.
+- Generate reusable datasets for reporting and visualization.
 
 ## 🛠️ Tools & Technologies
 
-| Tool | Purpose |
+| Technology | Purpose |
 |---|---|
 | Python | Data cleaning and processing |
 | Pandas | Data manipulation and analysis |
 | NumPy | Numerical operations |
 | Matplotlib | Data visualization |
-| SQL | Revenue, customer, cohort, and RFM analysis |
-| Microsoft Excel | Transaction data storage and inspection |
+| SQL | Sales, customer, cohort, retention, and RFM analysis |
+| SQLite | Local database management, if configured in the project |
+| Microsoft Excel | Dataset inspection and storage |
 | Power BI | Interactive dashboards and reporting |
-| GitHub | Project documentation and version control |
+| GitHub | Project hosting and documentation |
 
 ## 📊 Project Analysis
 
 ### 1. E-Commerce Sales Analysis
 
-Analyzes sales transactions to understand business performance.
+Analyzes retail transactions to understand sales performance.
 
-Key analysis areas:
+Analysis areas:
 - Monthly revenue trends
 - Country-wise revenue analysis
-- Revenue performance
+- Sales performance
 - Customer purchasing activity
 
 ### 2. Customer Cohort Analysis
 
-Groups customers according to their initial purchase period to study customer activity over time.
+Groups customers according to their first purchase period to understand how their purchasing activity changes over time.
 
-Key analysis areas:
+Analysis areas:
 - Customer acquisition cohorts
-- Customer activity by cohort
-- Monthly cohort comparisons
+- Monthly customer activity
+- Comparisons across customer cohorts
 
 ### 3. Customer Retention Analysis
 
-Examines how customer activity changes after the initial purchase period.
+Examines whether customers return and make purchases in subsequent periods.
 
-Key analysis areas:
+Analysis areas:
 - Monthly customer retention
-- Cohort retention comparisons
-- Customer engagement patterns
+- Cohort retention patterns
+- Customer engagement trends
 
 ### 4. RFM Customer Analysis
 
 RFM analysis evaluates customers using three metrics:
 
-- **Recency:** How recently a customer made a purchase.
-- **Frequency:** How often a customer made purchases.
+- **Recency:** How recently a customer purchased.
+- **Frequency:** How often a customer purchased.
 - **Monetary:** How much a customer spent.
 
-These metrics help identify differences in customer value and purchasing behavior.
+These metrics help assess customer value and purchasing behavior.
+
+## 📸 Power BI Dashboard
+
+The Power BI dashboard provides visual insights into sales performance and customer retention.
+
+### Sales Analysis Dashboard
+
+![Sales Dashboard](powerbi/sales_dashboard.png)
+
+### Customer Cohort & Retention Dashboard
+
+![Customer Retention Dashboard](powerbi/retention_dashboard.png)
+
+> **Note:** Upload the dashboard screenshots to the `powerbi/` folder using the exact filenames shown above. If you have only one screenshot, remove the section for the screenshot you have not uploaded.
 
 ## 📁 Project Structure
 
@@ -84,6 +99,11 @@ Ecommerce-Cohort-Analysis/
 │       ├── country_revenue.csv
 │       └── monthly_revenue.csv
 │
+├── src/
+│   ├── data_cleaning.py
+│   ├── load_to_sqlite.py
+│   └── export_sql_results.py
+│
 ├── sql/
 │   ├── 01_revenue_analysis.sql
 │   ├── 02_customer_analysis.sql
@@ -91,53 +111,50 @@ Ecommerce-Cohort-Analysis/
 │   ├── 04_cohort_retention.sql
 │   └── 05_rfm_analysis.sql
 │
-├── src/
-│   ├── data_cleaning.py
-│   ├── export_sql_results.py
-│   └── load_to_sqlite.py
+├── powerbi/
+│   ├── Ecommerce_Cohort_Analysis.pbix
+│   ├── sales_dashboard.png
+│   └── retention_dashboard.png
 │
 ├── Ecommerce-Cohort-Analysis.xlsx
-├── Ecommerce_Cohort_Analysis.pbix
+├── requirements.txt
 └── README.md
 ```
+
+*The structure above describes the intended organization. Keep only the files and folders that actually exist in your repository.*
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-Install the following tools:
-
 - Python 3
 - Microsoft Power BI Desktop
-- A SQL-compatible environment such as SQLite
-- Git (optional, for cloning and version control)
+- A compatible SQL environment, if required by the scripts
 
-### Step 1: Download the Project
-
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/yaswanth-2124/Ecommerce-Cohort-Analysis.git
 cd Ecommerce-Cohort-Analysis
 ```
 
-Alternatively, download the repository as a ZIP file from GitHub.
+Alternatively, download the project as a ZIP file from GitHub.
 
-### Step 2: Install Python Libraries
+### 2. Install Dependencies
 
-Install the required libraries:
+Install the required Python libraries:
 
 ```bash
 pip install pandas numpy matplotlib openpyxl
 ```
 
-### Step 3: Review the Dataset
+### 3. Prepare the Dataset
 
-Open `Ecommerce-Cohort-Analysis.xlsx` in Microsoft Excel to inspect the available transaction data.
+Place the Excel dataset in the expected project directory and verify that the column names match those used in the Python scripts.
 
-### Step 4: Run the Python Scripts
+### 4. Run the Python Scripts
 
-Run the scripts from the project root directory, using the appropriate order and configuration:
+Run the scripts from the project root directory after confirming their input paths and database configuration:
 
 ```bash
 python src/data_cleaning.py
@@ -145,35 +162,35 @@ python src/load_to_sqlite.py
 python src/export_sql_results.py
 ```
 
-Ensure the required dataset and input/output paths are configured correctly before execution.
+### 5. Explore the SQL Analysis
 
-### Step 5: Explore the SQL Queries
+Open the SQL files in the `sql/` directory and execute them in the database environment configured for the project.
 
-Open the `.sql` files in the `sql/` directory to review the revenue, customer, cohort, retention, and RFM analysis queries.
+### 6. Open the Power BI Dashboard
 
-### Step 6: Open the Power BI Dashboard
+Open `Ecommerce_Cohort_Analysis.pbix` in Microsoft Power BI Desktop.
 
-Open `Ecommerce_Cohort_Analysis.pbix` using Microsoft Power BI Desktop.
+If prompted, update the data source paths to match your local environment.
 
-If prompted, configure the data source paths to match your local project folder.
+## 💡 Business Value
 
-## 📈 Business Value
-
-This project demonstrates how retail transaction data can be used to:
+This project demonstrates how transaction data can help businesses:
 
 - Monitor sales performance and revenue trends.
 - Understand customer purchasing patterns.
 - Evaluate customer retention over time.
-- Compare customer value using RFM metrics.
-- Support business reporting and data-driven decisions.
+- Identify differences in customer value.
+- Support customer engagement and business reporting decisions.
 
 ## 👨‍💻 Author
 
 **Yaswanth Sai Vangala**
 
-GitHub: [yaswanth-2124](https://github.com/yaswanth-2124)
+GitHub: [@yaswanth-2124](https://github.com/yaswanth-2124)
 
-Project: [E-Commerce Sales & Customer Cohort Analysis](https://github.com/yaswanth-2124/Ecommerce-Cohort-Analysis)
+**Project Repository:** [E-Commerce Sales & Customer Cohort Analysis](https://github.com/yaswanth-2124/Ecommerce-Cohort-Analysis)
+
 ---
+⭐ If you find this project useful, feel free to explore the repository.
 
-*This project is intended for educational purposes and data analytics portfolio development.*
+*Created as a data analytics portfolio project.*
